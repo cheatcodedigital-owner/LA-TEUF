@@ -61,7 +61,7 @@ export async function Hero() {
 
       <div data-load-stagger className="relative order-4 lg:z-10 lg:min-w-0 lg:grow lg:basis-0">
         <div className="relative aspect-[4/3] overflow-hidden rounded-[24px] border border-warm-ivory lg:aspect-auto lg:h-full lg:rounded-[32px]">
-          <Image src="/images/hero-karma.jpg" alt={th("imageAlt")} fill priority unoptimized className="object-cover" />
+          <Image src="/images/hero-karma-2711.jpg" alt={th("imageAlt")} fill priority unoptimized className="object-cover" />
         </div>
         {price && (
           <div

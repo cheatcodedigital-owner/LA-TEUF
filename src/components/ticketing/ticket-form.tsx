@@ -350,12 +350,15 @@ export function TicketForm({
   sample,
   initialPromo,
   tableContact,
+  showRemaining = true,
 }: {
   slug: string;
   tiers: Tier[];
   sample: boolean;
   initialPromo?: string;
   tableContact: TableContact;
+  /** Faux quand la soirée n'a pas de limite de places : « N restantes » n'est pas affiché */
+  showRemaining?: boolean;
 }) {
   const t = useTranslations("Ticketing");
   const locale = useLocale();
@@ -475,7 +478,9 @@ export function TicketForm({
                   ? t("soldOutTier")
                   : x.state === "closed"
                     ? t("closedTier")
-                    : t(isTable ? "tableRemaining" : "tierRemaining", { count: x.remaining });
+                    : isTable || showRemaining
+                      ? t(isTable ? "tableRemaining" : "tierRemaining", { count: x.remaining })
+                      : null;
           const badge = atDoor
             ? t("doorBadge")
               : x.state === "upcoming"

@@ -8,11 +8,11 @@ import { Flip } from "./flip";
 import { eventOnSale, ticketsHref } from "./links";
 import { copperWord } from "./page-header";
 
-/* Pop-up « la billetterie ferme à … » (heure dans ClosingAlert.title) : affiché dans les 24 h qui précèdent la fin de la vente en ligne
-   (`onlineSalesEnd` dans src/data/events.ts), une fois par session, après l'écran de chargement
-   (et après l'intro du portail sur l'accueil). La base reste seule juge de la fermeture réelle. */
+/* Pop-up de rappel « la billetterie ferme le … » (date dans ClosingAlert.title) : affiché sur l'accueil seulement, dans les 5 jours
+   qui précèdent la fin de la vente en ligne (`onlineSalesEnd` dans src/data/events.ts), une fois par session, après l'écran de
+   chargement (et après l'intro du portail). La base reste seule juge de la fermeture réelle. */
 
-const WINDOW_MS = 24 * 3_600_000;
+const WINDOW_MS = 5 * 86_400_000;
 const SEEN_KEY = "teuf-closing-alert";
 
 const end = eventOnSale?.onlineSalesEnd ? new Date(eventOnSale.onlineSalesEnd).getTime() : null;
@@ -40,11 +40,11 @@ export function ClosingAlert() {
   const pathname = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const [now, setNow] = useState<number | null>(null);
-  const onTicketsPage = pathname === ticketsHref;
 
-  // Ouverture : après le chargement, et après l'intro sur l'accueil
+  // Ouverture : à l'arrivée sur l'accueil, après le chargement et l'intro
+  const onHome = pathname === "/";
   useEffect(() => {
-    if (!inWindow(Date.now()) || seen()) return;
+    if (!onHome || !inWindow(Date.now()) || seen()) return;
     let unsubscribe = () => {};
     const open = () => {
       if (!inWindow(Date.now()) || seen()) return;
@@ -53,7 +53,7 @@ export function ClosingAlert() {
       dialog.current?.showModal();
     };
     const cancelLoaded = whenLoaded(() => {
-      const introPending = pathname === "/" && !introStore.get().played;
+      const introPending = !introStore.get().played;
       if (!introPending) return open();
       unsubscribe = introStore.subscribe(() => {
         if (!introStore.get().played) return;
@@ -65,9 +65,8 @@ export function ClosingAlert() {
       cancelLoaded();
       unsubscribe();
     };
-    // une seule fois au montage : l'habillage reste monté d'une page à l'autre
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    // l'habillage reste monté d'une page à l'autre : on guette l'arrivée sur l'accueil
+  }, [onHome]);
 
   // Compte à rebours, à la minute
   useEffect(() => {
@@ -83,7 +82,8 @@ export function ClosingAlert() {
   if (!eventOnSale || end === null) return null;
 
   const left = Math.max(0, (end - (now ?? end)) / 60_000);
-  const hours = Math.floor(left / 60);
+  const days = Math.floor(left / 1440);
+  const hours = Math.floor((left % 1440) / 60);
   const minutes = Math.floor(left % 60);
   const close = () => dialog.current?.close();
 
@@ -105,7 +105,7 @@ export function ClosingAlert() {
           ✕
         </button>
         <p className="w-max rounded-full bg-solar-copper px-4 py-1.5 font-label text-[14px] uppercase tracking-[0.04em] text-cosmic-black" aria-live="polite">
-          {t("countdown", { hours, minutes })}
+          {t("countdown", { days, hours, minutes })}
         </p>
         <h2 id="closing-alert-title" className="font-title text-[40px] uppercase leading-[0.95] md:text-[52px]">
           {t.rich("title", { accent: copperWord })}
@@ -114,15 +114,9 @@ export function ClosingAlert() {
           {t("text", { name: eventOnSale.name })}
         </p>
         <div className="flex flex-wrap gap-3">
-          {onTicketsPage ? (
-            <Flip tone="copper" size="h-12 px-6 text-[16px]" onClick={close}>
-              {t("cta")}
-            </Flip>
-          ) : (
-            <Flip tone="copper" size="h-12 px-6 text-[16px]" href={ticketsHref} onClick={close}>
-              {t("cta")}
-            </Flip>
-          )}
+          <Flip tone="copper" size="h-12 px-6 text-[16px]" href={ticketsHref} onClick={close}>
+            {t("cta")}
+          </Flip>
           <Flip tone="outlineDark" size="h-12 px-6 text-[16px]" onClick={close}>
             {t("later")}
           </Flip>

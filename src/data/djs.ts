@@ -25,6 +25,7 @@ export const djs: Dj[] = [
   { slug: "manu-drums", name: "Manu Drums", kind: "live", portrait: "/images/djs/cutouts/manu-drums.jpg", tint: "cosmic-black" },
   { slug: "gogosky", name: "Gogosky", kind: "dj", portrait: "/images/djs/cutouts/gogosky.png", tint: "copper-pale" },
   { slug: "sweetlikemango", name: "Sweetlikemango", kind: "dj", portrait: "/images/djs/cutouts/sweetlikemango.png", tint: "warm-ivory" },
-  { slug: "mask", name: "Mask", kind: "dj", portrait: "/images/djs/cutouts/mask.png", tint: "solar-copper" },
+  { slug: "mask", name: "The Mask", kind: "dj", portrait: "/images/djs/cutouts/mask.png", tint: "solar-copper" },
+  { slug: "eiya", name: "Eiya", kind: "dj", portrait: "/images/djs/cutouts/eiya.png", tint: "copper-pale" },
   { slug: "vovoelectro", name: "Vovoelectro", kind: "dj", portrait: "/images/djs/cutouts/vovoelectro.png", tint: "violet-pale" },
 ];

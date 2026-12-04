@@ -29,10 +29,10 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/billette
 // Questions de la FAQ reprises dans « Avant de réserver » : [rubrique, question] dans Faq.groups
 const FAQ_PICKS: [number, number][] = [
   [1, 1], // Quels sont les tarifs ?
-  [3, 1], // Combien de temps mes places sont-elles gardées ?
-  [3, 0], // Comment payer ?
-  [4, 0], // Comment je reçois mes billets ?
-  [4, 4], // Puis-je me faire rembourser ou échanger mon billet ?
+  [2, 1], // Combien de temps mes places sont-elles gardées ?
+  [2, 0], // Comment payer ?
+  [3, 0], // Comment je reçois mes billets ?
+  [3, 4], // Puis-je me faire rembourser ou échanger mon billet ?
 ];
 
 /** Colonne de droite : panneau d'achat, ou l'état de la vente (bientôt, complet, terminé, indisponible) */
@@ -92,7 +92,7 @@ async function Sales({
   return (
     <PurchaseShell from={from}>
       {/* Places en ligne restantes (early bird) : la capacité inclut aussi les billets vendus à la porte */}
-      {early?.onSale && early.remaining <= 30 && (
+      {early?.onSale && !local?.unlimited && early.remaining <= 30 && (
         <p className="px-6 pt-6 font-label text-[14px] uppercase tracking-[0.06em] text-copper-deep md:px-8 md:pt-8">
           {t("remainingOnline", { count: early.remaining })}
         </p>
@@ -103,6 +103,7 @@ async function Sales({
         sample={sample}
         initialPromo={initialPromo}
         tableContact={tableContact}
+        showRemaining={!local?.unlimited}
       />
     </PurchaseShell>
   );

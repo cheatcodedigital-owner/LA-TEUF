@@ -357,5 +357,29 @@ const rl = await q(`select has_table_privilege('anon','rate_limits','select') t,
   has_function_privilege('service_role','rate_limit_hit(text,int)','execute') s1, has_function_privilege('service_role','active_holds(text,text)','execute') s2`);
 ok("limites de débit : interdites à anon, permises à service_role", !rl[0].t && !rl[0].f1 && !rl[0].f2 && rl[0].s1 && rl[0].s2);
 
+// --- BEYOND THE HORIZON, Cotonou 12/12 (0022) : ticket unique 5 000, sans limite, KARMA archivé -----------
+// Rejouée après le seed (sur une base vide, la migration ne trouve aucun événement)
+await resetOrders();
+await db.exec(readFileSync(`${root}/migrations/0022_cotonou_ticket_unique.sql`, "utf8"));
+const cot = (await q("select event_sales('la-teuf-cotonou') as s"))[0].s;
+const cotEb = cot.tiers[0];
+ok("Cotonou : un seul tarif, le ticket unique à 5000", cot.tiers.length === 1 && cotEb.kind === "early_bird" && cotEb.priceXof === 5000, JSON.stringify(cot.tiers));
+ok("Cotonou : en vente, Zone 5 Playa à 14 h (13:00 UTC)", cot.event.status === "on_sale" && cot.event.venue === "Zone 5 Playa"
+  && new Date(cot.event.startsAt).toISOString() === "2026-12-12T13:00:00.000Z", JSON.stringify(cot.event));
+ok("Cotonou : vente en ligne fermée le 12/12 à midi (11:00 UTC)",
+  new Date((await q("select sales_end from ticket_types tt join events e on e.id = tt.event_id where e.slug = 'la-teuf-cotonou'"))[0].sales_end).toISOString() === "2026-12-12T11:00:00.000Z");
+ok("Cotonou : pas de limite pratique (capacité 100000, aucun quota)", cot.event.capacity === 100000
+  && (await q("select quota from ticket_types tt join events e on e.id = tt.event_id where e.slug = 'la-teuf-cotonou'"))[0].quota === null);
+ok("KARMA archivé : réservation refusée", (await err(() => q("select create_order('la-teuf-karma',$1,1,'T','k@x.com','+22890000000','TG')", [ebId])))?.includes("sales_closed"));
+// Fenêtre de vente ramenée à maintenant (le test ne dépend pas de la date du jour)
+await q("update ticket_types tt set sales_end = now() + interval '1 day' from events e where e.id = tt.event_id and e.slug = 'la-teuf-cotonou'");
+const co = (await q("select create_order('la-teuf-cotonou',$1,10,'Test','cot@x.com','+22990000000','BJ') as o", [cotEb.id]))[0].o;
+ok("Cotonou : 10 tickets à 50000, sans remise", co.totalXof === 50000 && co.discountXof === 0, JSON.stringify(co));
+ok("Cotonou : 11 tickets refusés (max 10 par commande)",
+  (await err(() => q("select create_order('la-teuf-cotonou',$1,11,'Test','cot2@x.com','+22990000001','BJ')", [cotEb.id])))?.includes("invalid_quantity"));
+await q("update ticket_types tt set sales_end = now() - interval '1 minute' from events e where e.id = tt.event_id and e.slug = 'la-teuf-cotonou'");
+ok("Cotonou : après la fermeture, réservation refusée",
+  (await err(() => q("select create_order('la-teuf-cotonou',$1,1,'Test','cot3@x.com','+22990000002','BJ')", [cotEb.id])))?.includes("type_unavailable"));
+
 console.log(`\n${pass} réussis, ${fail} échoués`);
 process.exit(fail ? 1 : 0);

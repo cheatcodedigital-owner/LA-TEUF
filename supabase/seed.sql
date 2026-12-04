@@ -1,4 +1,5 @@
--- Données de départ (état final après les migrations jusqu'à 0021).
+-- Données de départ (état après les migrations jusqu'à 0021 ; rejouer la 0022 après ce fichier pour BEYOND THE HORIZON :
+-- KARMA archivé, Cotonou en vente, ticket unique 5 000 FCFA sans limite. Les tests la rejouent ainsi.)
 -- Édition du KARMA (27 novembre 2026, 21 h à Lomé ; repoussée du 20 novembre), billetterie ouverte (migration 0018) :
 --   early bird : 5 000 FCFA consommation incluse, 70 billets en ligne, en vente dès le 9 novembre jusqu'à la veille
 --                à minuit, prolongé pour le KARMA jusqu'au 27 novembre 20:00 (migration 0021) ou épuisement ; codes promo possibles ;

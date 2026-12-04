@@ -23,16 +23,21 @@ export async function EventHeader({ event: e }: { event: TeufEvent }) {
   const time = e.endsAt ? `${hour(start)} – ${hour(new Date(e.endsAt))}` : hour(start);
   const [first, second] = splitEventName(e.name);
 
+  const priceFact =
+    e.priceFrom !== null
+      ? { label: t("header.tickets"), value: t(e.unlimited ? "header.single" : "header.from", { price: format.number(e.priceFrom) }) }
+      : { label: t("header.tickets"), value: t("header.tbd") };
   const facts = [
     { label: t("header.date"), value: date },
     { label: t("header.time"), value: time },
     { label: t("header.venue"), value: e.venue ? `${e.venue} · ${e.city}, ${e.country}` : `${e.city}, ${e.country}` },
-    e.priceFrom !== null
-      ? { label: t("header.tickets"), value: t("header.from", { price: format.number(e.priceFrom) }) }
-      : { label: t("header.tickets"), value: t("header.tbd") },
+    priceFact,
   ];
-  // Mobile : la capacité remplace le prix (déjà dans la barre d'achat en bas d'écran)
-  const capacity = { label: t("header.capacity"), value: e.tables ? t("header.capacityValue", { count: e.capacity, tables: e.tables }) : String(e.capacity) };
+  // Mobile : la capacité remplace le prix (déjà dans la barre d'achat en bas d'écran) ; sans limite de places, ce sont
+  // les DJ sets qui la remplacent
+  const capacity = e.unlimited && e.setsAt
+    ? { label: t("header.sets"), value: t("header.setsValue", { time: hour(new Date(e.setsAt)) }) }
+    : { label: t("header.capacity"), value: e.tables ? t("header.capacityValue", { count: e.capacity, tables: e.tables }) : String(e.capacity) };
 
   return (
     <Band duo="cuivre" className="flex flex-col gap-5 overflow-hidden px-[18px] pb-6 pt-5 md:gap-7 md:px-12 md:pb-11 md:pt-10">
@@ -67,7 +72,7 @@ export async function EventHeader({ event: e }: { event: TeufEvent }) {
       </h1>
       <dl className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-cosmic-black pt-4 md:flex md:flex-wrap md:items-end md:gap-x-12 md:gap-y-4 md:pt-5">
         {[...facts, capacity].map((f, i) => (
-          <div key={f.label} data-load-stagger className={`flex flex-col gap-1 ${i === 3 ? "hidden md:flex" : i === 4 ? "md:hidden" : ""}`}>
+          <div key={f.label} data-load-stagger className={`flex flex-col gap-1 ${i === 3 ? "hidden md:flex" : i === 4 && !e.unlimited ? "md:hidden" : ""}`}>
             <dt className="font-label text-[12px] uppercase leading-4 tracking-[0.08em] md:text-[13px]">{f.label}</dt>
             <dd className="font-label text-[19px] uppercase leading-6 md:text-[24px] md:leading-9">{f.value}</dd>
           </div>
@@ -90,7 +95,8 @@ export async function EventAbout({ event: e }: { event: TeufEvent }) {
       <div className="flex min-w-0 flex-1 flex-col gap-5 md:gap-6">
         <h2 data-heading-reveal className="font-title text-[32px] leading-[96%] md:text-[40px]">
           {t("aboutTitle")}
-          {e.slug === "la-teuf-karma" && <span aria-hidden> 🇹🇬🇧🇯</span>}
+          {/* Éditions Lomé + Cotonou : 2 scènes, une seule piste */}
+          <span aria-hidden> 🇹🇬🇧🇯</span>
         </h2>
         <div data-reveal-up className="flex flex-col gap-4 font-body text-[16px] leading-[150%] md:text-[18px]">
           <p className="text-[18px] leading-[130%] md:text-[20px]">{t("aboutLead")}</p>
@@ -109,8 +115,8 @@ export async function EventLineup({ event: e }: { event: TeufEvent }) {
   const td = await getTranslations("Djs");
   const announced = e.lineup.length > 0;
   const cards = announced
-    ? e.lineup.map((d) => ({ name: d.name, photo: d.photo, tint: d.tint, live: false }))
-    : djs.slice(0, 4).map((d) => ({ name: d.name, photo: d.portrait, tint: d.tint, live: d.kind === "live" }));
+    ? e.lineup.map((d) => ({ name: d.name, photo: d.photo, tint: d.tint, live: false, from: d.from }))
+    : djs.slice(0, 4).map((d) => ({ name: d.name, photo: d.portrait, tint: d.tint, live: d.kind === "live", from: undefined }));
   const accent = (c: React.ReactNode) => <span className="text-solar-copper">{c}</span>;
 
   return (
@@ -136,7 +142,7 @@ export async function EventLineup({ event: e }: { event: TeufEvent }) {
           </Link>
         </div>
       </div>
-      <div data-card-reveal="wrap" className={`grid grid-cols-2 gap-3 ${cards.length === 3 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
+      <div data-card-reveal="wrap" className={`grid grid-cols-2 gap-3 ${cards.length % 3 === 0 ? "md:grid-cols-3" : "md:grid-cols-4"}`}>
         {cards.map((c, i) => (
           <DjCard
             key={c.name}
@@ -144,7 +150,7 @@ export async function EventLineup({ event: e }: { event: TeufEvent }) {
             photo={c.photo}
             tint={c.tint}
             live={c.live}
-            role={td(`kind.${c.live ? "live" : "dj"}`)}
+            role={c.from ? t(`lineupFrom.${c.from}`) : td(`kind.${c.live ? "live" : "dj"}`)}
             offset={i % 2 === 1}
             className="h-[220px] md:h-[300px] xl:h-[380px]"
           />

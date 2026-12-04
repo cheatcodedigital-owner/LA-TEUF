@@ -3,8 +3,14 @@
 
 export type EventStatus = "bientot" | "en-vente" | "complet" | "termine";
 
-/** Portrait détouré du line-up, posé sur un fond de la charte (cartes dates au survol, page de l'événement) */
-export type LineupEntry = { name: string; photo: string; tint: "copper-pale" | "violet-pale" | "solar-copper" | "warm-ivory" };
+/** Portrait détouré du line-up, posé sur un fond de la charte (cartes dates au survol, page de l'événement) ;
+ *  `from` : ville du DJ, affichée sous son nom quand le line-up réunit Lomé et Cotonou */
+export type LineupEntry = {
+  name: string;
+  photo: string;
+  tint: "copper-pale" | "violet-pale" | "solar-copper" | "warm-ivory";
+  from?: "lome" | "cotonou";
+};
 
 export type TeufEvent = {
   slug: string;
@@ -19,11 +25,16 @@ export type TeufEvent = {
   timeZone: string;
   startsAt: string;
   endsAt?: string;
+  /** Début des DJ sets, quand la soirée commence par des activités */
+  setsAt?: string;
   status: EventStatus;
-  /** Fin de la vente en ligne (copie de `ticket_types.sales_end` de l'early bird, qui fait foi) : le pop-up d'alerte
-   *  `ClosingAlert` s'affiche dans les 24 h qui précèdent */
+  /** Fin de la vente en ligne (copie de `ticket_types.sales_end` du billet en ligne, qui fait foi) : le pop-up d'alerte
+   *  `ClosingAlert` s'affiche sur l'accueil dans les 5 jours qui précèdent */
   onlineSalesEnd?: string;
+  /** Capacité en base ; ignorée à l'affichage quand `unlimited` */
   capacity: number;
+  /** Pas de limite de places (en ligne comme à la porte) : capacité et places restantes ne sont pas affichées */
+  unlimited?: boolean;
   /** Tables (salons) vendues en plus de la capacité */
   tables?: number;
   /** Prix du billet le moins cher (FCFA), null si les tarifs ne sont pas annoncés */
@@ -55,9 +66,8 @@ export const events: TeufEvent[] = [
     // 21 h - 3 h à Lomé (UTC+0)
     startsAt: "2026-11-27T21:00:00Z",
     endsAt: "2026-11-28T03:00:00Z",
-    status: "en-vente",
-    // Vente en ligne jusqu'à 20 h le jour de la soirée (migration 0021)
-    onlineSalesEnd: "2026-11-27T20:00:00Z",
+    // Soirée passée : archives de la page Événements (migration 0022 : `ended` en base)
+    status: "termine",
     capacity: 100,
     tables: 4,
     priceFrom: 5000,
@@ -75,23 +85,35 @@ export const events: TeufEvent[] = [
   },
   {
     slug: "la-teuf-cotonou",
-    name: "BEYOND THE HORIZON à Zone 5 Plage",
-    venue: "Zone 5 Plage",
+    name: "BEYOND THE HORIZON à Zone 5 Playa",
+    venue: "Zone 5 Playa",
     city: "Cotonou",
     country: "Bénin",
     countryCode: "BJ",
     timeZone: "Africa/Porto-Novo",
-    // 16 h - 4 h à Cotonou (UTC+1)
-    startsAt: "2026-12-12T15:00:00Z",
-    endsAt: "2026-12-13T03:00:00Z",
-    status: "bientot",
-    capacity: 100,
-    priceFrom: null,
-    image: "/images/events/beyond-the-horizon.jpg",
-    aboutImage: "/images/events/beyond-the-horizon.jpg",
+    // 14 h - 3 h à Cotonou (UTC+1), DJ sets dès 17 h ; surf et moto avec RIDERS & SEA dès 14 h
+    startsAt: "2026-12-12T13:00:00Z",
+    endsAt: "2026-12-13T02:00:00Z",
+    setsAt: "2026-12-12T16:00:00Z",
+    status: "en-vente",
+    // Vente en ligne jusqu'au jour de la soirée à midi (migration 0022)
+    onlineSalesEnd: "2026-12-12T11:00:00Z",
+    capacity: 100000,
+    unlimited: true,
+    priceFrom: 5000,
+    image: "/images/events/beyond-the-horizon-flyer.jpg",
+    aboutImage: "/images/events/beyond-the-horizon-flyer.jpg",
     sticker: { src: "/stickers/palmiers.png", rotate: -8 },
     tint: "peche",
-    lineup: [],
+    genres: "Afro House, House, Techno",
+    lineup: [
+      { name: "Shayn", photo: "/images/lineup/dj-shayn.png", tint: "copper-pale", from: "lome" },
+      { name: "AK2M", photo: "/images/lineup/dj-ak2m.png", tint: "violet-pale", from: "lome" },
+      { name: "The Mask", photo: "/images/djs/cutouts/mask.png", tint: "solar-copper", from: "lome" },
+      { name: "Jaguar", photo: "/images/lineup/dj-jaguar.png", tint: "solar-copper", from: "cotonou" },
+      { name: "Eiya", photo: "/images/djs/cutouts/eiya.png", tint: "copper-pale", from: "cotonou" },
+      { name: "Gogosky", photo: "/images/djs/cutouts/gogosky.png", tint: "violet-pale", from: "cotonou" },
+    ],
   },
 ];
 

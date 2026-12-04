@@ -42,7 +42,7 @@
     "skip": "Passer"
   },
   "Hero": {
-    "imageAlt": "DJ aux platines, de dos, face au public d'une soirée LA TEUF en terrasse sous les guirlandes lumineuses",
+    "imageAlt": "Le public danse sous les lumières rouges de LA TEUF au KARMA, à Lomé, le 27 novembre 2026",
     "countdown": {
       "label": "Compte à rebours avant la soirée",
       "days": "Jours",
@@ -102,18 +102,20 @@
         "aboutImageAlt": "Visuel de THE CROSSOVER, LA TEUF au KARMA rooftop, Lomé, vendredi 27 novembre, 21 h - 3 h"
       },
       "la-teuf-cotonou": {
-        "description": "BEYOND THE HORIZON : LA TEUF traverse la frontière pour une édition à Cotonou, à Zone 5 Plage. Le line-up sera annoncé prochainement.",
+        "description": "BEYOND THE HORIZON : LA TEUF passe la frontière et pose ses platines au bord de l'océan, à Zone 5 Playa (Cotonou). Une day & night party de 14 h à 3 h : surf et moto avec RIDERS & SEA dès 14 h, expo photo et stands, puis DJ sets Afro House, House et Techno dès 17 h.",
         "card": "BEYOND THE HORIZON",
-        "teaser": "Line-up et tarifs annoncés bientôt. Rejoins le groupe WhatsApp pour être prévenu en premier.",
-        "hoverTitle": "LA TEUF traverse la frontière",
-        "hoverText": "Une première édition à Cotonou, au bord de la plage. Le line-up sera annoncé prochainement.",
-        "imageAlt": "Visuel de BEYOND THE HORIZON, LA TEUF à Zone 5 Plage, Cotonou, samedi 12 décembre",
-        "aboutTitle": "LA TEUF traverse la frontière",
-        "aboutLead": "Une première édition à Cotonou, au bord de la plage.",
+        "teaser": "Day & night party face à l'océan : surf, moto et expo photo dès 14 h, puis Afro House, House et Techno jusqu'à 3 h",
+        "hoverTitle": "2 scènes, une seule piste, face à l'océan",
+        "hoverText": "Lomé et Cotonou se retrouvent à Zone 5 Playa : surf et moto avec RIDERS & SEA dès 14 h, DJ sets dès 17 h.",
+        "imageAlt": "Visuel de BEYOND THE HORIZON : un soleil et un palmier, LA TEUF à Zone 5 Playa, Cotonou, samedi 12 décembre, 14 h - 3 h",
+        "aboutTitle": "Au-delà de l'horizon",
+        "aboutLead": "Une journée et une nuit au bord de l'océan : 2 scènes, une seule piste.",
         "about": [
-          "Rendez-vous à Zone 5 Plage. Le line-up et les tarifs seront annoncés prochainement : rejoins le groupe WhatsApp pour être prévenu en premier."
+          "Le samedi 12 décembre 2026, LA TEUF pose ses platines à Zone 5 Playa, à Cotonou, de 14 h à 3 h du matin.",
+          "Dès 14 h, la plage est à toi avec RIDERS & SEA : surf, moto, expo photo et stands. À 17 h, les DJ sets démarrent : Afro House, House et Techno avec Shayn, AK2M et The Mask de Lomé (Togo), Jaguar, Eiya et Gogosky de Cotonou (Bénin).",
+          "Ticket unique à 5 000 FCFA, consommation incluse : en ligne jusqu'au 12 décembre à midi, ou à la porte au même tarif. Prépare-toi à vivre LA TEUF ! 🔊"
         ],
-        "aboutImageAlt": "Visuel de BEYOND THE HORIZON, LA TEUF à Zone 5 Plage, Cotonou, samedi 12 décembre"
+        "aboutImageAlt": "Visuel de BEYOND THE HORIZON : un soleil et un palmier, LA TEUF à Zone 5 Playa, Cotonou, samedi 12 décembre, 14 h - 3 h"
       }
     },
     "close": "Fermer",
@@ -124,7 +126,8 @@
       "ticketsMobile": "Prendre mon billet",
       "notify": "Me prévenir",
       "lineup": "Line-up",
-      "lineupSoon": "Line-up annoncé bientôt"
+      "lineupSoon": "Line-up annoncé bientôt",
+      "photos": "Voir les photos"
     },
     "heading": "Les <line><accent>rendez-vous</accent></line>",
     "archivesTitle": "Les éditions passées"
@@ -164,6 +167,29 @@
       "next": "Photo suivante"
     },
     "alt": [
+      "Le DJ aux platines dans les lumières rouges du KARMA",
+      "Un groupe d'amis trinque et danse, gobelets rouges à la main",
+      "Un fêtard sourit, gobelet à la main, dans un filé de lumière rouge",
+      "Une bande d'amis pose sous les néons du KARMA",
+      "Cinq amis posent bras dessus bras dessous sous le néon du bar",
+      "Un fêtard pose, le drapeau LA TEUF sur l'épaule",
+      "Le DJ, casque sur les oreilles, sous la boule à facettes",
+      "Bras levés et sourires sous les arches du KARMA",
+      "Le drapeau LA TEUF brandi au-dessus de la foule",
+      "La piste lève les bras sous le néon rond",
+      "La piste danse dans les traînées de lumière rouge",
+      "Un danseur au milieu des lumières, gobelet rouge à portée de main",
+      "Le DJ, casquette et lunettes noires, derrière son ordinateur",
+      "Un fêtard chante au micro au milieu de la piste",
+      "La foule du KARMA entre les palmiers, autour des platines",
+      "Une danseuse en haut orange dans la fumée",
+      "Deux amies dansent dans la lumière rouge",
+      "Poings levés sur la piste, sous les arches",
+      "La piste danse devant les platines, sous les néons",
+      "Un danseur descend au ras du sol, gobelet à la main",
+      "Le DJ, casque rouge, penché sur ses platines",
+      "La piste danse, bras levés, autour d'une danseuse en rouge",
+      "Un cercle de danseurs, mains en l'air",
       "Le public danse sous un projecteur bleu",
       "Un DJ aux platines dans la fumée bleue, devant le logo LA TEUF",
       "Une danseuse les yeux fermés, portée par la musique",
@@ -232,7 +258,7 @@
     "remaining": "{count, plural, one {# place restante} other {# places restantes}}",
     "tier": "Tarif",
     "tierKinds": {
-      "early_bird": "Early bird",
+      "early_bird": "Ticket unique",
       "standard": "Standard",
       "table": "Table"
     },
@@ -265,7 +291,7 @@
       "unavailable": "La billetterie est momentanément indisponible. Réessaie dans un instant.",
       "unknown": "Une erreur est survenue. Réessaie.",
       "form": "Certains champs sont incomplets ou invalides.",
-      "promo_not_allowed": "Les codes promo s'appliquent uniquement aux billets early bird.",
+      "promo_not_allowed": "Les codes promo s'appliquent uniquement aux tickets achetés en ligne.",
       "pending_exists": "Tu as déjà une réservation en cours avec cet e-mail ou ce numéro WhatsApp. Termine son paiement, ou attends quelques minutes qu'elle expire.",
       "antibot": "La vérification anti-robot a échoué. Réessaie.",
       "rate": "Trop de réservations depuis ta connexion. Réessaie dans quelques minutes."
@@ -283,7 +309,7 @@
     "closedTier": "Vente en ligne terminée",
     "groupDiscountLine": "Remise de groupe −{pct} %",
     "subtotal": "Sous-total",
-    "noneOnSale": "La vente en ligne est fermée. Les billets standard sont vendus à la porte le jour de la soirée, dans la limite des places disponibles.",
+    "noneOnSale": "La vente en ligne est fermée. Les tickets se prennent à la porte le jour de la soirée, au même tarif (5 000 FCFA, consommation incluse).",
     "modify": "Modifier mes informations",
     "modifying": "Libération des places…",
     "modifyHint": "Tes places seront libérées et tu reviendras au formulaire.",
@@ -333,7 +359,7 @@
     "emailPlaceholder": "E-mail",
     "whatsappPlaceholder": "WhatsApp, avec l'indicatif",
     "summaryLine": "{count} × {tier}",
-    "panelHint": "Paiement Mobile Money (Flooz, T-Money, MTN, Moov), via notre prestataire de paiement sécurisé. Tes places sont gardées {minutes} minutes. La vente en ligne ferme le jour de la soirée à 20 h.",
+    "panelHint": "Paiement Mobile Money (Flooz, T-Money, MTN, Moov), via notre prestataire de paiement sécurisé. Tes places sont gardées {minutes} minutes. La vente en ligne ferme le jour de la soirée à midi.",
     "from": "Billets dès",
     "openPanel": "Prendre ton billet",
     "closePanel": "Fermer la billetterie",
@@ -346,9 +372,12 @@
       "capacity": "Capacité",
       "capacityValue": "{count} + {tables} tables",
       "from": "Dès {price} FCFA",
-      "tbd": "À venir"
+      "tbd": "À venir",
+      "single": "{price} FCFA",
+      "sets": "DJ sets",
+      "setsValue": "Dès {time}"
     },
-    "lineupTitle": "Ils mixent au <accent>{venue}</accent>",
+    "lineupTitle": "Ils mixent à <accent>{venue}</accent>",
     "lineupPastTitle": "Ils ont déjà fait danser <accent>LA TEUF</accent>",
     "lineupMeta": "{genres} : {count} DJs, 2 scènes, une seule piste.",
     "allDjs": "Tous les DJs",
@@ -362,32 +391,35 @@
     "doorBadge": "Uniquement disponible à la porte",
     "drinkIncluded": "Consommation incluse",
     "remainingOnline": "{count, plural, one {# billet en ligne restant} other {# billets en ligne restants}}",
-    "promoEarly": "Réservé aux billets early bird",
-    "redirecting": "Direction la page de paiement sécurisée SasPay (Mobile Money)…"
+    "promoEarly": "Réservé aux tickets en ligne",
+    "redirecting": "Direction la page de paiement sécurisée SasPay (Mobile Money)…",
+    "lineupFrom": {
+      "lome": "Lomé · Togo",
+      "cotonou": "Cotonou · Bénin"
+    }
   },
   "Cgv": {
     "metaTitle": "Conditions générales de vente",
     "title": "Conditions générales de vente",
-    "updated": "Dernière mise à jour : 18 novembre 2026",
+    "updated": "Dernière mise à jour : 4 décembre 2026",
     "sections": [
       {
         "title": "1. Organisateur et objet",
         "body": [
           "Les présentes conditions générales de vente (CGV) régissent la vente de billets d'entrée aux soirées LA TEUF, organisées par LA TEUF ÉLECTRONIQUE (« l'organisateur ») à Lomé (Togo) et à Cotonou (Bénin).",
-          "Elles s'appliquent à toute commande passée sur lateufelectronic.com. Les billets standard sont vendus uniquement à la porte le jour de la soirée, dans la limite des places disponibles.",
+          "Elles s'appliquent à toute commande passée sur lateufelectronic.com.",
           "En validant sa commande, l'acheteur reconnaît avoir lu et accepté les présentes CGV."
         ]
       },
       {
         "title": "2. Billets et tarifs",
         "body": [
-          "Les prix sont indiqués en francs CFA (FCFA), consommation incluse. Pour l'édition du KARMA (27 novembre 2026), la vente en ligne est ouverte jusqu'au 27 novembre à 20 h (heure de Lomé). Le nombre de billets individuels est limité à 100 par soirée.",
-          "Early bird (vente en ligne) : 5 000 FCFA, consommation incluse. Ces billets sont en quantité limitée selon la taille du lieu (70 pour le KARMA) et en vente jusqu'à épuisement, au plus tard jusqu'au jour de la soirée à 20 h (27 novembre à 20 h, heure de Lomé), heure de fermeture de la vente en ligne.",
-          "Standard : 8 000 FCFA, consommation incluse, vendu uniquement à la porte le jour de la soirée, dans la limite des places disponibles. Il n'est pas vendu en ligne.",
-          "Tables : 4 tables (salons) de 6 personnes sont proposées en plus des 100 billets, à 100 000 FCFA la table. Elles ne sont pas vendues en ligne : la réservation se fait directement auprès de l'organisateur sur WhatsApp (+228 91 95 01 93), qui en confirme la disponibilité et les modalités de paiement.",
+          "Les prix sont indiqués en francs CFA (FCFA), consommation incluse. Pour l'édition BEYOND THE HORIZON (Cotonou, 12 décembre 2026), la vente en ligne est ouverte jusqu'au 12 décembre à midi (heure de Cotonou).",
+          "Ticket unique : 5 000 FCFA, consommation incluse. Il est vendu en ligne jusqu'au jour de la soirée à midi, puis à la porte le jour de la soirée, au même tarif. Le nombre de tickets n'est pas limité.",
+          "Aucun salon (table) ni billet à un autre tarif n'est proposé pour cette édition.",
           "Une commande comprend 10 billets au maximum.",
           "Aucune remise de groupe n'est appliquée.",
-          "Les codes promo s'appliquent uniquement aux billets early bird ; ils ne s'appliquent pas aux tables."
+          "Les codes promo s'appliquent aux tickets achetés en ligne."
         ]
       },
       {
@@ -590,10 +622,10 @@
   },
   "Faq": {
     "metaTitle": "FAQ",
-    "metaDescription": "Billets, tarifs, tables, paiement, QR code, remboursement : toutes les réponses sur les soirées LA TEUF.",
+    "metaDescription": "Billets, tarifs, paiement, QR code, remboursement : toutes les réponses sur les soirées LA TEUF.",
     "eyebrow": "FAQ",
     "title": "Tes questions, nos réponses",
-    "intro": "Billets, tables, paiement, accès à la soirée : tout ce qu'il faut savoir avant de passer le portail.",
+    "intro": "Billets, paiement, accès à la soirée : tout ce qu'il faut savoir avant de passer le portail.",
     "ctaTitle": "Une autre question ?",
     "ctaText": "L'équipe te répond par e-mail dès que possible. Tu peux aussi nous appeler ou nous écrire sur les réseaux.",
     "ctaButton": "Nous contacter",
@@ -608,7 +640,7 @@
           },
           {
             "q": "Quelle est la prochaine soirée ?",
-            "a": "THE CROSSOVER, LA TEUF au KARMA, à Lomé (Togo), le 27 novembre 2026. La suivante, BEYOND THE HORIZON, a lieu à Cotonou (Bénin) le 12 décembre 2026, à Zone 5 Plage : le line-up sera annoncé prochainement. Toutes les dates sont dans la page Événements."
+            "a": "BEYOND THE HORIZON, LA TEUF à Zone 5 Playa, à Cotonou (Bénin), le samedi 12 décembre 2026, de 14 h à 3 h : surf et moto avec RIDERS & SEA dès 14 h, DJ sets dès 17 h. Toutes les dates, et les éditions passées, sont dans la page Événements."
           },
           {
             "q": "Qui joue ?",
@@ -620,7 +652,7 @@
           },
           {
             "q": "Combien de personnes peut accueillir la soirée ?",
-            "a": "L'édition du KARMA est limitée à 100 billets individuels, plus 4 tables de 6 personnes. Quand c'est complet, c'est complet : ne tarde pas."
+            "a": "Pour BEYOND THE HORIZON, il n'y a pas de limite de places : les tickets se prennent en ligne jusqu'au 12 décembre à midi, puis à la porte le jour même."
           }
         ]
       },
@@ -628,57 +660,32 @@
         "title": "Billets et tarifs",
         "items": [
           {
-            "q": "Quand ouvre la vente des billets du KARMA ?",
-            "a": "La billetterie est ouverte ! Les billets early bird se prennent sur la page Billetterie de la soirée, jusqu'au jour de la soirée à 20 h (le 27 novembre à 20 h, heure de Lomé). Les tables (salons) se réservent sur WhatsApp, depuis la même page."
+            "q": "Quand ouvre la vente des tickets de BEYOND THE HORIZON ?",
+            "a": "La billetterie est ouverte ! Le ticket unique se prend sur la page Billetterie de la soirée, jusqu'au jour de la soirée à midi (le 12 décembre à midi, heure de Cotonou). Ensuite, il se prend à la porte, au même tarif."
           },
           {
             "q": "Quels sont les tarifs ?",
-            "a": "Early bird, en ligne : 5 000 FCFA, consommation incluse. Standard : 8 000 FCFA, consommation incluse, vendu uniquement à la porte le jour de la soirée. Les tables ont leur propre tarif (voir « Réserver une table »)."
+            "a": "Un ticket unique : 5 000 FCFA, consommation incluse, en ligne ou à la porte le jour de la soirée. Pas de billet à 8 000 FCFA ni de salon pour cette édition."
           },
           {
-            "q": "Combien de billets early bird sont disponibles ?",
-            "a": "Les early birds sont en quantité limitée, selon la taille du lieu : 70 billets en ligne pour le KARMA. Une fois épuisés, ou après 20 h le jour de la soirée, les billets se prennent à la porte au tarif standard, dans la limite des places disponibles."
+            "q": "Le nombre de tickets est-il limité ?",
+            "a": "Non : pour cette édition, les tickets ne sont limités ni en ligne ni à la porte. En le prenant en ligne avant le 12 décembre à midi, tu as ton QR code prêt à l'entrée."
           },
           {
             "q": "Y a-t-il des réductions pour les groupes ?",
-            "a": "Non, il n'y a pas de remise de groupe. Pour venir à plusieurs, réserve une table (salon de 6 personnes) ou utilise un code promo sur les billets early bird."
+            "a": "Non, il n'y a pas de remise de groupe. Tu peux utiliser un code promo sur les tickets achetés en ligne."
           },
           {
             "q": "Combien de billets puis-je acheter à la fois ?",
-            "a": "10 billets au maximum par commande. Pour plus de monde, passe plusieurs commandes tant qu'il reste des places, ou réserve une table."
+            "a": "10 tickets au maximum par commande. Pour plus de monde, passe plusieurs commandes."
           },
           {
             "q": "Comment utiliser un code promo ?",
-            "a": "Saisis-le dans le champ « Code promo » du formulaire de réservation, ou utilise le lien partagé avec le code, qui le pré-remplit. Il s'applique uniquement aux billets early bird, pas aux tables."
+            "a": "Saisis-le dans le champ « Code promo » du formulaire de réservation, ou utilise le lien partagé avec le code, qui le pré-remplit. Il s'applique aux tickets achetés en ligne."
           },
           {
             "q": "Peut-on acheter sur place le jour de la soirée ?",
-            "a": "Oui : les billets standard (8 000 FCFA, consommation incluse) sont vendus uniquement à la porte le jour de la soirée, dans la limite des places disponibles. Pour avoir ta place au meilleur prix, prends un early bird en ligne avant 20 h le jour de la soirée."
-          }
-        ]
-      },
-      {
-        "title": "Réserver une table",
-        "items": [
-          {
-            "q": "Qu'est-ce qu'une table ?",
-            "a": "Un salon réservé pour 6 personnes à l'édition du KARMA. Il y en a 4 en tout, en plus des 100 billets individuels. Les salons ne se paient pas en ligne : sur la page Billetterie, choisis « Table » puis « Réserver sur WhatsApp » pour écrire directement à l'équipe (+228 91 95 01 93), qui te confirme la disponibilité et le paiement."
-          },
-          {
-            "q": "Combien coûte une table ?",
-            "a": "100 000 FCFA la table (salon de 6 personnes)."
-          },
-          {
-            "q": "Comment réserver une table ?",
-            "a": "Sur la page Billetterie de la soirée, choisis « Table », indique le nombre de salons, puis clique sur « Réserver sur WhatsApp » : un message pré-rempli s'ouvre vers le +228 91 95 01 93. L'équipe te confirme la disponibilité, le paiement et l'entrée de tes invités."
-          },
-          {
-            "q": "Les codes promo marchent-ils sur les tables ?",
-            "a": "Non, les codes promo ne s'appliquent pas aux tables."
-          },
-          {
-            "q": "J'ai une question sur le salon ou son emplacement.",
-            "a": "Écris-nous sur WhatsApp au +228 91 95 01 93, via la page Contact, ou appelle-nous : nous te répondons avec plaisir."
+            "a": "Oui : le ticket unique (5 000 FCFA, consommation incluse) est aussi vendu à la porte le jour de la soirée, au même tarif."
           }
         ]
       },
@@ -793,9 +800,9 @@
       "title": "Prochains rendez-vous"
     },
     "ticketsBand": {
-      "title": "Early bird à<br></br>{price} FCFA",
+      "title": "Ticket unique à<br></br>{price} FCFA",
       "cta": "Prendre mes billets",
-      "note": "Consommation incluse. Billets en ligne en quantité limitée, jusqu'au jour de la soirée à 20 h."
+      "note": "Consommation incluse. En ligne jusqu'au jour de la soirée à midi, ou à la porte au même tarif."
     },
     "community": {
       "title": "Rejoins la <accent>communauté</accent>",
@@ -846,9 +853,9 @@
     "label": "Chargement de l'expérience"
   },
   "ClosingAlert": {
-    "title": "La billetterie ferme à <accent>20 h</accent>",
-    "countdown": "Plus que {hours} h {minutes} min",
-    "text": "Dernières heures pour prendre ton billet early bird pour {name} : 5 000 FCFA, consommation incluse. La vente en ligne ferme ce soir à 20 h (heure de Lomé) ; ensuite, les billets se prennent à la porte, à 8 000 FCFA.",
+    "title": "La billetterie ferme le <accent>12 décembre à midi</accent>",
+    "countdown": "{days, plural, =0 {Plus que {hours} h {minutes} min} one {Plus que # jour et {hours} h} other {Plus que # jours et {hours} h}}",
+    "text": "Prends ton ticket pour {name} : 5 000 FCFA, consommation incluse. La vente en ligne ferme le samedi 12 décembre à midi (heure de Cotonou) ; ensuite, les tickets se prennent à la porte, au même tarif.",
     "cta": "Prendre mon billet",
     "later": "Plus tard",
     "close": "Fermer"

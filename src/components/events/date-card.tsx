@@ -26,6 +26,7 @@ export async function DateCard({ event: e, reverse = false }: { event: TeufEvent
   const start = new Date(e.startsAt);
   const date = format.dateTime(start, { weekday: "short", day: "numeric", month: "short", timeZone: e.timeZone });
   const onSale = e.status === "en-vente";
+  const past = e.status === "termine";
   const item = (key: string) => t(`items.${e.slug}.${key}`);
 
   return (
@@ -87,9 +88,12 @@ export async function DateCard({ event: e, reverse = false }: { event: TeufEvent
           <p className="hidden max-w-[560px] font-label text-[17px] uppercase leading-[150%] md:block">{item("teaser")}</p>
         </div>
         <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-          <p className="font-label text-[17px] uppercase leading-6 tracking-[-0.02em] text-cosmic-black sm:text-[20px]">
-            {e.priceFrom === null ? t("card.priceTbd") : t("card.from", { price: format.number(e.priceFrom) })}
-          </p>
+          {/* Archives : plus de prix ni de billets, la carte renvoie aux photos de la soirée */}
+          {!past && (
+            <p className="font-label text-[17px] uppercase leading-6 tracking-[-0.02em] text-cosmic-black sm:text-[20px]">
+              {e.priceFrom === null ? t("card.priceTbd") : t("card.from", { price: format.number(e.priceFrom) })}
+            </p>
+          )}
           {onSale ? (
             <Flip
               href={`/billetterie/${e.slug}`}
@@ -99,6 +103,10 @@ export async function DateCard({ event: e, reverse = false }: { event: TeufEvent
             >
               <span className="sm:hidden">{t("card.ticketsMobile")}</span>
               <span className="hidden sm:inline">{t("card.tickets")}</span>
+            </Flip>
+          ) : past ? (
+            <Flip href="/galerie" tone="outlineLight" size="h-[52px] px-6 text-[15px] sm:h-12" className="w-full sm:w-auto">
+              {t("card.photos")}
             </Flip>
           ) : (
             <Flip href={whatsapp} external tone="outlineLight" size="h-[52px] px-6 text-[15px] sm:h-12" className="w-full sm:w-auto">

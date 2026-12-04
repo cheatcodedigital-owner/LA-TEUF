@@ -83,31 +83,34 @@ function sampleSales(slug: string): EventSales | null {
     },
     remaining: e.capacity,
     soldOut: false,
-    tiers: [
-      // ⚠️ Prix d'exemple, visibles uniquement en développement sans Supabase (early bird 5000 ×70, standard 8000 ×30, 4 tables à 80000)
-      make("00000000-0000-4000-8000-000000000001", "early_bird", 5000, 70, dayJ - 11 * DAY, e.onlineSalesEnd ? new Date(e.onlineSalesEnd).getTime() : dayJ),
-      {
-        ...make("00000000-0000-4000-8000-000000000002", "standard", 8000, 30, dayJ, dayJ),
-        state: "door",
-        remaining: 0,
-        onSale: false,
-        salesStart: null,
-        salesEnd: null,
-      },
-      make(
-        "00000000-0000-4000-8000-000000000003",
-        "table",
-        now >= dayJ - 2 * DAY ? 100000 : 80000,
-        4,
-        dayJ - 11 * DAY,
-        start.getTime(),
-        {
-          seats: TABLE_SEATS,
-          nextPriceXof: now < dayJ - 2 * DAY ? 100000 : null,
-          nextPriceAt: now < dayJ - 2 * DAY ? new Date(dayJ - 2 * DAY).toISOString() : null,
-        },
-      ),
-    ],
+    // Soirée sans limite de places (12/12) : billet unique en ligne, rien d'autre (la porte vend au même tarif, hors site)
+    tiers: e.unlimited
+      ? [make("00000000-0000-4000-8000-000000000001", "early_bird", 5000, e.capacity, dayJ - 11 * DAY, e.onlineSalesEnd ? new Date(e.onlineSalesEnd).getTime() : dayJ)]
+      : [
+          // ⚠️ Prix d'exemple, visibles uniquement en développement sans Supabase (early bird 5000 ×70, standard 8000 ×30, 4 tables à 80000)
+          make("00000000-0000-4000-8000-000000000001", "early_bird", 5000, 70, dayJ - 11 * DAY, e.onlineSalesEnd ? new Date(e.onlineSalesEnd).getTime() : dayJ),
+          {
+            ...make("00000000-0000-4000-8000-000000000002", "standard", 8000, 30, dayJ, dayJ),
+            state: "door",
+            remaining: 0,
+            onSale: false,
+            salesStart: null,
+            salesEnd: null,
+          },
+          make(
+            "00000000-0000-4000-8000-000000000003",
+            "table",
+            now >= dayJ - 2 * DAY ? 100000 : 80000,
+            4,
+            dayJ - 11 * DAY,
+            start.getTime(),
+            {
+              seats: TABLE_SEATS,
+              nextPriceXof: now < dayJ - 2 * DAY ? 100000 : null,
+              nextPriceAt: now < dayJ - 2 * DAY ? new Date(dayJ - 2 * DAY).toISOString() : null,
+            },
+          ),
+        ],
   };
 }
 
