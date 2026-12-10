@@ -15,12 +15,23 @@ const bodySchema = z.object({
 //   2. revérification du paiement (GET /payments/{id}/verify/ → SUCCESS) et rapprochement par la session de la commande ;
 //   3. `mark_order_paid`, idempotent : un webhook rejoué ne crée jamais de second jeu de billets.
 // 2xx arrête les relances de SasPay (5 tentatives sur 2 h) ; 5xx les déclenche (base ou API indisponible).
+// Contrôle d'URL du tableau de bord SasPay à la création d'un webhook : il exige une réponse 2xx. Une sonde
+// (GET/HEAD, POST sans signature, ou `webhook.test` signé avec un secret pas encore reporté sur Vercel) reçoit 200
+// sans aucun traitement. Seul un événement à la signature valide peut mener à une émission de billets.
+export function GET() {
+  return NextResponse.json({ ok: true });
+}
+
+export function HEAD() {
+  return new NextResponse(null, { status: 200 });
+}
+
 export async function POST(request: NextRequest) {
   // Corps brut : la signature porte sur les octets reçus, jamais sur un JSON re-sérialisé
   const raw = await request.text();
-  if (
-    !isValidWebhookSignature(raw, request.headers.get("x-webhook-signature"), request.headers.get("x-webhook-timestamp"))
-  ) {
+  const signature = request.headers.get("x-webhook-signature");
+  if (!isValidWebhookSignature(raw, signature, request.headers.get("x-webhook-timestamp"))) {
+    if (!signature || isTestEvent(raw)) return NextResponse.json({ ok: true, ignored: true });
     return NextResponse.json({ ok: false }, { status: 401 });
   }
 
@@ -40,4 +51,14 @@ export async function POST(request: NextRequest) {
   const result = await confirmSaspayTransaction(parsed.data.data.id);
   if (result === "unavailable") return NextResponse.json({ ok: false }, { status: 503 });
   return NextResponse.json({ ok: true });
+}
+
+/** `webhook.test` (corps non vérifié) : événement sans effet, accepté même si la signature ne correspond pas encore */
+function isTestEvent(raw: string) {
+  try {
+    const parsed = JSON.parse(raw) as { event?: unknown } | null;
+    return parsed?.event === "webhook.test";
+  } catch {
+    return false;
+  }
 }

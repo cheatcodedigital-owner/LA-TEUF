@@ -2,4 +2,4 @@
 // (à déclarer dans le tableau de bord SasPay, mode Live, événement `transaction.success`).
 // Même traitement que l'ancienne adresse /api/billetterie/saspay-webhook, gardée le temps de la bascule :
 // signature vérifiée, paiement revérifié auprès de SasPay, émission idempotente des billets.
-export { POST } from "../../billetterie/saspay-webhook/route";
+export { GET, HEAD, POST } from "../../billetterie/saspay-webhook/route";
