@@ -80,7 +80,7 @@ Politique du 10/11/2026 (migration 0014, testée par `npm run test:db`) :
   — l'acheteur paie le prix affiché, les frais sont retirés du net —, `metadata` = `order_id`, `edition`, `tickets`, `expires_at` = fin de la
   réservation) et ne renvoie au navigateur que `checkout_url`. **Une seule session par commande** (`attach_saspay_session`, atomique) :
   un double clic ou un retour arrière réutilise la même. Clé `SASPAY_SECRET_KEY` (sk_test_ → API sandbox, sk_live_ → API live).
-- Billets SasPay émis **uniquement par le webhook** `POST /api/billetterie/saspay-webhook` (événement `transaction.success`) :
+- Billets SasPay émis **uniquement par le webhook** `POST /api/paiements/saspay` (ancienne adresse `/api/billetterie/saspay-webhook` gardée pendant la bascule) (événement `transaction.success`) :
   signature HMAC SHA-256 de `${X-Webhook-Timestamp}.${corps brut}` avec `SASPAY_WEBHOOK_SECRET`, horodatage à ±5 min, comparaison en
   temps constant ; puis `GET /payments/{id}/verify/` (SUCCESS, XOF, `requested_amount` = total) ; le webhook ne transporte ni metadata
   ni session, la commande est retrouvée par sa session (`GET /checkout-sessions/{id}/status/` → `transaction_id`) ; enfin
