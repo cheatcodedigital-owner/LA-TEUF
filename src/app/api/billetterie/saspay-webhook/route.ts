@@ -15,25 +15,32 @@ const bodySchema = z.object({
 //   2. revérification du paiement (GET /payments/{id}/verify/ → SUCCESS) et rapprochement par la session de la commande ;
 //   3. `mark_order_paid`, idempotent : un webhook rejoué ne crée jamais de second jeu de billets.
 // 2xx arrête les relances de SasPay (5 tentatives sur 2 h) ; 5xx les déclenche (base ou API indisponible).
-// Contrôle d'URL du tableau de bord SasPay à la création d'un webhook : il exige une réponse 2xx. Une sonde
-// (GET/HEAD, POST sans signature, ou `webhook.test` signé avec un secret pas encore reporté sur Vercel) reçoit 200
-// sans aucun traitement. Seul un événement à la signature valide peut mener à une émission de billets.
-export function GET() {
+// Contrôle d'URL du tableau de bord SasPay à la création d'un webhook : il exige une réponse 2xx. Toute requête
+// qui ne peut rien déclencher (GET/HEAD, POST sans signature, ou événement autre que `transaction.success` dont la
+// signature ne correspond pas, par ex. un test signé avec un secret pas encore reporté sur Vercel) reçoit 200 sans
+// aucun traitement. Seul un `transaction.success` à la signature valide peut mener à une émission de billets.
+export function GET(request: NextRequest) {
+  log(request, "GET", null, 200);
   return NextResponse.json({ ok: true });
 }
 
-export function HEAD() {
+export function HEAD(request: NextRequest) {
+  log(request, "HEAD", null, 200);
   return new NextResponse(null, { status: 200 });
 }
 
 export async function POST(request: NextRequest) {
   // Corps brut : la signature porte sur les octets reçus, jamais sur un JSON re-sérialisé
   const raw = await request.text();
+  const event = eventName(raw);
   const signature = request.headers.get("x-webhook-signature");
   if (!isValidWebhookSignature(raw, signature, request.headers.get("x-webhook-timestamp"))) {
-    if (!signature || isTestEvent(raw)) return NextResponse.json({ ok: true, ignored: true });
-    return NextResponse.json({ ok: false }, { status: 401 });
+    const status = signature && event === "transaction.success" ? 401 : 200;
+    log(request, "POST signature invalide", event, status);
+    if (status === 401) return NextResponse.json({ ok: false }, { status });
+    return NextResponse.json({ ok: true, ignored: true });
   }
+  log(request, "POST signé", event, 200);
 
   let json: unknown = null;
   try {
@@ -53,12 +60,26 @@ export async function POST(request: NextRequest) {
   return NextResponse.json({ ok: true });
 }
 
-/** `webhook.test` (corps non vérifié) : événement sans effet, accepté même si la signature ne correspond pas encore */
-function isTestEvent(raw: string) {
+/** Nom de l'événement (corps non vérifié : sert seulement au journal et au choix 200/401) */
+function eventName(raw: string): string | null {
   try {
     const parsed = JSON.parse(raw) as { event?: unknown } | null;
-    return parsed?.event === "webhook.test";
+    return typeof parsed?.event === "string" ? parsed.event.slice(0, 64) : null;
   } catch {
-    return false;
+    return null;
   }
+}
+
+/** Journal d'un appel, sans corps, sans signature ni secret */
+function log(request: NextRequest, kind: string, event: string | null, status: number) {
+  console.info(
+    "[saspay-webhook]",
+    kind,
+    request.nextUrl.pathname,
+    event ?? "-",
+    status,
+    request.headers.get("x-webhook-signature") ? "sig" : "no-sig",
+    request.headers.get("x-webhook-timestamp") ? "ts" : "no-ts",
+    (request.headers.get("user-agent") ?? "-").slice(0, 80),
+  );
 }
